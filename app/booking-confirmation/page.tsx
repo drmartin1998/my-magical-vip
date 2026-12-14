@@ -7,7 +7,6 @@ import Image from "next/image";
 import { formatDateUTC } from '@/lib/dates';
 import GlobalNav from "@/components/GlobalNav";
 import GlobalFooter from "@/components/GlobalFooter";
-import { Home, Calendar, HelpCircle, Info } from "lucide-react";
 
 interface DayParks {
   [dateKey: string]: string[];
