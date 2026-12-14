@@ -55,22 +55,8 @@ To set a different status:
 npm run project:status -- --issue 1 --status "In Progress"
 ```
 
-## Spec Kit
+## Agent workflow
 
-This repository now includes **GitHub Spec Kit** scaffolding for structured spec-driven work.
+Agent instructions, engineering rules, and the hybrid feature/bug workflow live in [`AGENTS.md`](./AGENTS.md), with harness-agnostic skills under `.agents/skills/` and reference guides under `docs/agents/`.
 
-- Core files live under **`.specify/`**
-- Copilot prompt files live under **`.github/prompts/`**
-- Spec Kit agents live under **`.github/agents/`** with the `speckit.*` prefix
-
-Common commands in Copilot-supported environments:
-
-```text
-/speckit.constitution
-/speckit.specify
-/speckit.plan
-/speckit.tasks
-/speckit.implement
-```
-
-Use Spec Kit for planning and task breakdown in `specs/`, and keep the repository Gherkin files in `features/` as the canonical acceptance criteria for shipped behavior.
+Repository Gherkin specifications under `features/` remain the canonical acceptance criteria for shipped behavior, and issue lifecycle transitions are tracked on this repository's GitHub Issues via `node scripts/ticket-status.mjs`.
