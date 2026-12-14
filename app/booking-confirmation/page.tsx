@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
 import { formatDateUTC } from '@/lib/dates';
+import { buildBookingCartAttributes } from '@/lib/booking-properties';
 import GlobalNav from "@/components/GlobalNav";
 import GlobalFooter from "@/components/GlobalFooter";
 
@@ -118,17 +119,20 @@ function BookingConfirmationContent(): ReactNode {
       sessionStorage.setItem("selectedDates", JSON.stringify(selectedDates.map(formatDateKey)));
       sessionStorage.setItem("agreedToTerms", "true");
 
-      // Format booking dates: date,park1,park2|date,park1,park2
-      const bookingDatesString = selectedDates
-        .map((date) => {
-          const dateKey = formatDateKey(date);
-          const parks = dayParks[dateKey] || [];
-          return `${dateKey},${parks.join(",")}`;
-        })
-        .join("|");
-
       // Generate unique line item ID
       const lineItemID = crypto.randomUUID();
+
+      const attributes = buildBookingCartAttributes({
+        bookings: selectedDates.map((date) => {
+          const dateKey = formatDateKey(date);
+          return {
+            date: dateKey,
+            parks: dayParks[dateKey] || [],
+          };
+        }),
+        lineItemId: lineItemID,
+        productType,
+      });
 
       // Create cart with the packageId (which is now the variant ID)
       const response = await fetch("/api/shopify/cart", {
@@ -141,20 +145,7 @@ function BookingConfirmationContent(): ReactNode {
             {
               merchandiseId: packageId,
               quantity: 1,
-              attributes: [
-                {
-                  key: "bookingDates",
-                  value: bookingDatesString,
-                },
-                {
-                  key: "lineItemID",
-                  value: lineItemID,
-                },
-                {
-                  key: "productType",
-                  value: productType,
-                },
-              ],
+              attributes,
             },
           ],
         }),

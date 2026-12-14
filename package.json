@@ -10,7 +10,10 @@
     "lint": "eslint",
     "project:status": "node scripts/set-project-status.mjs",
     "project:ready": "node scripts/set-project-status.mjs --status Ready",
-    "test": "playwright test",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "verify:shopify-hook": "node scripts/verify-shopify-hook.mjs",
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
@@ -32,15 +35,22 @@
   "devDependencies": {
     "@playwright/test": "^1.66.0",
     "@tailwindcss/postcss": "^4.3.5",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
     "dotenv": "^18.0.10",
     "eslint": "^9.39.5",
     "eslint-config-next": "^16.5.1",
+    "jsdom": "^31.3.0",
+    "msw": "^3.0.10",
     "prisma": "^7.10.1",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "overrides": {
     "@prisma/config": {
