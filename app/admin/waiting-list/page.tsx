@@ -19,20 +19,30 @@ export default function AdminWaitingListPage() {
   const [deletingId, setDeletingId] = useState<number | null>(null);
 
   useEffect(() => {
-    fetchEntries();
-  }, []);
+    let cancelled = false;
 
-  const fetchEntries = async () => {
-    try {
-      const response = await fetch('/api/waiting-list');
-      const data = await response.json();
-      setEntries(data.entries || []);
-      setLoading(false);
-    } catch (error) {
-      console.error('Error fetching waiting list entries:', error);
-      setLoading(false);
-    }
-  };
+    const fetchEntries = async () => {
+      try {
+        const response = await fetch('/api/waiting-list');
+        const data = await response.json();
+        if (!cancelled) {
+          setEntries(data.entries || []);
+          setLoading(false);
+        }
+      } catch (error) {
+        if (!cancelled) {
+          console.error('Error fetching waiting list entries:', error);
+          setLoading(false);
+        }
+      }
+    };
+
+    void fetchEntries();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleDelete = async (id: number) => {
     if (!confirm('Are you sure you want to delete this waiting list entry?')) {

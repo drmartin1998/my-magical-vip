@@ -17,18 +17,26 @@ import type * as Prisma from "./prismaNamespace"
 
 const config: runtime.GetPrismaClientConfig = {
   "previewFeatures": [],
-  "clientVersion": "7.1.0",
-  "engineVersion": "ab635e6b9d606fa5c8fb8b1a7f909c3c3c1c98ba",
+  "clientVersion": "7.10.1",
+  "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "postgresql",
   "inlineSchema": "generator client {\n  provider   = \"prisma-client\"\n  output     = \"../lib/generated/prisma\"\n  engineType = \"client\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n}\n\nmodel Appointment {\n  id             Int      @id @default(autoincrement())\n  shopifyOrderId String\n  lineItemId     String\n  date           DateTime @db.Date\n  park           String\n  attraction     String?\n  type           String?\n}\n\nmodel Blackoutdate {\n  id   Int      @id @default(autoincrement())\n  date DateTime @db.Date\n}\n\nmodel WaitingListEntry {\n  id    Int      @id @default(autoincrement())\n  name  String\n  email String?\n  date  DateTime @db.Date\n  park  String\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
     "types": {}
+  },
+  "parameterizationSchema": {
+    "strings": [],
+    "graph": ""
   }
 }
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Appointment\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"shopifyOrderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lineItemId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"park\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"attraction\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null},\"Blackoutdate\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"WaitingListEntry\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"park\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Appointment\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"shopifyOrderId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"lineItemId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"park\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"attraction\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null,\"schema\":null},\"Blackoutdate\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null,\"schema\":null},\"WaitingListEntry\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"park\",\"kind\":\"scalar\",\"type\":\"String\"}],\"dbName\":null,\"schema\":null}},\"enums\":{},\"types\":{}}")
+config.parameterizationSchema = {
+  strings: JSON.parse("[\"where\",\"Appointment.findUnique\",\"Appointment.findUniqueOrThrow\",\"orderBy\",\"cursor\",\"Appointment.findFirst\",\"Appointment.findFirstOrThrow\",\"Appointment.findMany\",\"data\",\"Appointment.createOne\",\"Appointment.createMany\",\"Appointment.createManyAndReturn\",\"Appointment.updateOne\",\"Appointment.updateMany\",\"Appointment.updateManyAndReturn\",\"create\",\"update\",\"Appointment.upsertOne\",\"Appointment.deleteOne\",\"Appointment.deleteMany\",\"having\",\"_count\",\"_avg\",\"_sum\",\"_min\",\"_max\",\"Appointment.groupBy\",\"Appointment.aggregate\",\"Blackoutdate.findUnique\",\"Blackoutdate.findUniqueOrThrow\",\"Blackoutdate.findFirst\",\"Blackoutdate.findFirstOrThrow\",\"Blackoutdate.findMany\",\"Blackoutdate.createOne\",\"Blackoutdate.createMany\",\"Blackoutdate.createManyAndReturn\",\"Blackoutdate.updateOne\",\"Blackoutdate.updateMany\",\"Blackoutdate.updateManyAndReturn\",\"Blackoutdate.upsertOne\",\"Blackoutdate.deleteOne\",\"Blackoutdate.deleteMany\",\"Blackoutdate.groupBy\",\"Blackoutdate.aggregate\",\"WaitingListEntry.findUnique\",\"WaitingListEntry.findUniqueOrThrow\",\"WaitingListEntry.findFirst\",\"WaitingListEntry.findFirstOrThrow\",\"WaitingListEntry.findMany\",\"WaitingListEntry.createOne\",\"WaitingListEntry.createMany\",\"WaitingListEntry.createManyAndReturn\",\"WaitingListEntry.updateOne\",\"WaitingListEntry.updateMany\",\"WaitingListEntry.updateManyAndReturn\",\"WaitingListEntry.upsertOne\",\"WaitingListEntry.deleteOne\",\"WaitingListEntry.deleteMany\",\"WaitingListEntry.groupBy\",\"WaitingListEntry.aggregate\",\"AND\",\"OR\",\"NOT\",\"id\",\"name\",\"email\",\"date\",\"park\",\"equals\",\"in\",\"notIn\",\"lt\",\"lte\",\"gt\",\"gte\",\"not\",\"contains\",\"startsWith\",\"endsWith\",\"shopifyOrderId\",\"lineItemId\",\"attraction\",\"type\",\"set\",\"increment\",\"decrement\",\"multiply\",\"divide\"]"),
+  graph: "dx8wCjwAAGMAMD0AAAQAED4AAGMAMD8CAAAAAUJAAF8AIUMBAF0AIU8BAF0AIVABAF0AIVEBAF4AIVIBAF4AIQEAAAABACABAAAAAQAgCjwAAGMAMD0AAAQAED4AAGMAMD8CAFwAIUJAAF8AIUMBAF0AIU8BAF0AIVABAF0AIVEBAF4AIVIBAF4AIQJRAABkACBSAABkACADAAAABAAgAwAABQAwBAAAAQAgAwAAAAQAIAMAAAUAMAQAAAEAIAMAAAAEACADAAAFADAEAAABACAHPwIAAAABQkAAAAABQwEAAAABTwEAAAABUAEAAAABUQEAAAABUgEAAAABAQgAAAkAIAc_AgAAAAFCQAAAAAFDAQAAAAFPAQAAAAFQAQAAAAFRAQAAAAFSAQAAAAEBCAAACwAwAQgAAAsAMAc_AgBtACFCQABsACFDAQBqACFPAQBqACFQAQBqACFRAQBrACFSAQBrACECAAAAAQAgCAAADgAgBz8CAG0AIUJAAGwAIUMBAGoAIU8BAGoAIVABAGoAIVEBAGsAIVIBAGsAIQIAAAAEACAIAAAQACACAAAABAAgCAAAEAAgAwAAAAEAIA8AAAkAIBAAAA4AIAEAAAABACABAAAABAAgBxUAAHMAIBYAAHQAIBcAAHcAIBgAAHYAIBkAAHUAIFEAAGQAIFIAAGQAIAo8AABiADA9AAAXABA-AABiADA_AgBNACFCQABQACFDAQBOACFPAQBOACFQAQBOACFRAQBPACFSAQBPACEDAAAABAAgAwAAFgAwFAAAFwAgAwAAAAQAIAMAAAUAMAQAAAEAIAU8AABhADA9AAAdABA-AABhADA_AgAAAAFCQABfACEBAAAAGgAgAQAAABoAIAU8AABhADA9AAAdABA-AABhADA_AgBcACFCQABfACEAAwAAAB0AIAMAAB4AMAQAABoAIAMAAAAdACADAAAeADAEAAAaACADAAAAHQAgAwAAHgAwBAAAGgAgAj8CAAAAAUJAAAAAAQEIAAAiACACPwIAAAABQkAAAAABAQgAACQAMAEIAAAkADACPwIAbQAhQkAAbAAhAgAAABoAIAgAACcAIAI_AgBtACFCQABsACECAAAAHQAgCAAAKQAgAgAAAB0AIAgAACkAIAMAAAAaACAPAAAiACAQAAAnACABAAAAGgAgAQAAAB0AIAUVAABuACAWAABvACAXAAByACAYAABxACAZAABwACAFPAAAYAAwPQAAMAAQPgAAYAAwPwIATQAhQkAAUAAhAwAAAB0AIAMAAC8AMBQAADAAIAMAAAAdACADAAAeADAEAAAaACAIPAAAWwAwPQAANgAQPgAAWwAwPwIAAAABQAEAXQAhQQEAXgAhQkAAXwAhQwEAXQAhAQAAADMAIAEAAAAzACAIPAAAWwAwPQAANgAQPgAAWwAwPwIAXAAhQAEAXQAhQQEAXgAhQkAAXwAhQwEAXQAhAUEAAGQAIAMAAAA2ACADAAA3ADAEAAAzACADAAAANgAgAwAANwAwBAAAMwAgAwAAADYAIAMAADcAMAQAADMAIAU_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-AABiADA_AgBNACFCQABQACFDAQBOACFPAQBOACFQAQBOACFRAQBPACFSAQBPACEKPAAAYwAwPQAABAAQPgAAYwAwPwIAXAAhQkAAXwAhQwEAXQAhTwEAXQAhUAEAXQAhUQEAXgAhUgEAXgAhAAAAAAAAAVMBAAAAAQFTAQAAAAEBU0AAAAABBVMCAAAAAVQCAAAAAVUCAAAAAVYCAAAAAVcCAAAAAQAAAAAAAAAAAAAAAAAABRUABhYABxcACBgACRkACgAAAAAABRUABhYABxcACBgACRkACgAAAAUVABAWABEXABIYABMZABQAAAAAAAUVABAWABEXABIYABMZABQAAAAFFQAaFgAbFwAcGAAdGQAeAAAAAAAFFQAaFgAbFwAcGAAdGQAeAQIBAgMBBQYBBgcBBwgBCQoBCgwCCw0DDA8BDRECDhIEERMBEhQBExUCGhgFGxkLHBsMHRwMHh8MHyAMICEMISMMIiUCIyYNJCgMJSoCJisOJywMKC0MKS4CKjEPKzIVLDQWLTUWLjgWLzkWMDoWMTwWMj4CMz8XNEEWNUMCNkQYN0UWOEYWOUcCOkoZO0sf"
+}
 
 async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Module> {
   const { Buffer } = await import('node:buffer')
@@ -37,12 +45,14 @@ async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Modul
 }
 
 config.compilerWasm = {
-  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_bg.postgresql.mjs"),
+  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_fast_bg.postgresql.mjs"),
 
   getQueryCompilerWasmModule: async () => {
-    const { wasm } = await import("@prisma/client/runtime/query_compiler_bg.postgresql.wasm-base64.mjs")
+    const { wasm } = await import("@prisma/client/runtime/query_compiler_fast_bg.postgresql.wasm-base64.mjs")
     return await decodeBase64AsWasm(wasm)
-  }
+  },
+
+  importName: "./query_compiler_fast_bg.js"
 }
 
 
@@ -57,7 +67,9 @@ export interface PrismaClientConstructor {
    * Type-safe database client for TypeScript
    * @example
    * ```
-   * const prisma = new PrismaClient()
+   * const prisma = new PrismaClient({
+   *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+   * })
    * // Fetch zero or more Appointments
    * const appointments = await prisma.appointment.findMany()
    * ```
@@ -70,7 +82,7 @@ export interface PrismaClientConstructor {
     LogOpts extends LogOptions<Options> = LogOptions<Options>,
     OmitOpts extends Prisma.PrismaClientOptions['omit'] = Options extends { omit: infer U } ? U : Prisma.PrismaClientOptions['omit'],
     ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
-  >(options: Prisma.Subset<Options, Prisma.PrismaClientOptions> ): PrismaClient<LogOpts, OmitOpts, ExtArgs>
+  >(options: Prisma.PrismaClientConstructorArgs<Options>): PrismaClient<LogOpts, OmitOpts, ExtArgs>
 }
 
 /**
@@ -79,7 +91,9 @@ export interface PrismaClientConstructor {
  * Type-safe database client for TypeScript
  * @example
  * ```
- * const prisma = new PrismaClient()
+ * const prisma = new PrismaClient({
+ *   adapter: new PrismaPg({ connectionString: process.env.DATABASE_URL })
+ * })
  * // Fetch zero or more Appointments
  * const appointments = await prisma.appointment.findMany()
  * ```
@@ -89,7 +103,7 @@ export interface PrismaClientConstructor {
 
 export interface PrismaClient<
   in LogOpts extends Prisma.LogLevel = never,
-  in out OmitOpts extends Prisma.PrismaClientOptions['omit'] = undefined,
+  in out OmitOpts extends Prisma.PrismaClientOptions['omit'] = Prisma.PrismaClientOptions['omit'],
   in out ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs
 > {
   [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['other'] }
@@ -164,9 +178,9 @@ export interface PrismaClient<
    * ])
    * ```
    * 
-   * Read more in our [docs](https://www.prisma.io/docs/concepts/components/prisma-client/transactions).
+   * Read more in our [docs](https://www.prisma.io/docs/orm/prisma-client/queries/transactions).
    */
-  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
+  $transaction<P extends Prisma.PrismaPromise<any>[]>(arg: [...P], options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<runtime.Types.Utils.UnwrapTuple<P>>
 
   $transaction<R>(fn: (prisma: Omit<PrismaClient, runtime.ITXClientDenyList>) => runtime.Types.Utils.JsPromise<R>, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): runtime.Types.Utils.JsPromise<R>
 

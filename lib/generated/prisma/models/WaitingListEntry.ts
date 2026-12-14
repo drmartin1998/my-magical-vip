@@ -192,7 +192,7 @@ export type WaitingListEntryGroupByOutputType = {
   _max: WaitingListEntryMaxAggregateOutputType | null
 }
 
-type GetWaitingListEntryGroupByPayload<T extends WaitingListEntryGroupByArgs> = Prisma.PrismaPromise<
+export type GetWaitingListEntryGroupByPayload<T extends WaitingListEntryGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<WaitingListEntryGroupByOutputType, T['by']> &
       {
@@ -995,6 +995,11 @@ export type WaitingListEntryFindManyArgs<ExtArgs extends runtime.Types.Extension
    * Skip the first `n` WaitingListEntries.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of WaitingListEntries.
+   */
   distinct?: Prisma.WaitingListEntryScalarFieldEnum | Prisma.WaitingListEntryScalarFieldEnum[]
 }
 
