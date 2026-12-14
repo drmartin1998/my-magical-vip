@@ -14,9 +14,10 @@ Write tests following Kent C. Dodds' **Testing Trophy**. Investment priority: **
       /     Static (TS / ESLint)    <- foundation, every line covered
 ```
 
-## Current repo status vs. target standard
+## Test runner setup
 
-Playwright E2E (`tests/*.spec.ts`, `playwright.config.ts`) is already installed and runs via `npm test`. **Vitest + React Testing Library + MSW** is the target standard for Unit and Integration tests; when adding the first unit or integration test, bootstrap the Vitest configuration below and separate `npm test` (Vitest) from `npm run test:e2e` (Playwright).
+- **Unit & Integration:** Vitest + React Testing Library + MSW (`vitest.config.ts`, `tests/setup/vitest-setup.ts`), running via `npm test` (`vitest run`) and `npm run test:watch` (`vitest`), and enforced on PRs and `main` by `.github/workflows/ci.yml`.
+- **E2E:** Playwright (`tests/*.spec.ts`, `playwright.config.ts`), running via `npm run test:e2e` (`playwright test`). `vitest.config.ts` excludes `tests/**/*.spec.ts`.
 
 ## Layers
 
@@ -62,21 +63,13 @@ Fewest tests, focused on real end-to-end user paths:
 - Capacity & blackout enforcement + waiting list flow
 - Public content pages and protected `/admin` redirects
 
-**Location:** `tests/` (migrate new E2E tests toward `tests/e2e/` when Vitest is introduced).
+**Location:** `tests/*.spec.ts` (excluded by `vitest.config.ts`).
 
-## Vitest + RTL + MSW bootstrap reference
+## Vitest + RTL + MSW configuration
 
-When bootstrapping Unit and Integration tests in this repo:
-
-```bash
-npm install -D vitest @testing-library/react @testing-library/jest-dom \
-  @testing-library/user-event msw jsdom @vitejs/plugin-react
-```
-
-- Create `vitest.config.ts` with `environment: "jsdom"`, `setupFiles: ["./tests/setup/vitest-setup.ts"]`, and `@` path alias resolving to repo root.
-- Create `tests/setup/vitest-setup.ts` importing `"@testing-library/jest-dom/vitest"`.
-- Exclude `tests/e2e/**` (or `tests/*.spec.ts`) from Vitest so Playwright specs are only run by Playwright.
-- Update `package.json` scripts so `npm test` runs `vitest run`, `npm run test:watch` runs `vitest`, and `npm run test:e2e` runs `playwright test`.
+- `vitest.config.ts` uses `environment: "jsdom"`, `setupFiles: ["./tests/setup/vitest-setup.ts"]`, `@` path alias resolving to the repo root, and excludes `tests/**/*.spec.ts`.
+- `tests/setup/vitest-setup.ts` imports `"@testing-library/jest-dom/vitest"`.
+- Scripts in `package.json`: `npm test` (`vitest run`), `npm run test:watch` (`vitest`), `npm run test:e2e` (`playwright test`), and `npm run verify:shopify-hook` (safe signed-webhook verification; see `docs/adr/0001-checkout-webhook-verification-and-partial-failure.md`).
 
 ## Anti-patterns (avoid)
 

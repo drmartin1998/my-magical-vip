@@ -105,11 +105,11 @@ Investment priority: **Integration > Unit > E2E > Static**. Read `.agents/skills
 | Layer | Tool | Scope |
 |-------|------|-------|
 | Static | `npx tsc --noEmit`, `npm run lint`, `npm run build` | Every line (`build` runs `prisma generate && next build`) |
-| Unit | Vitest (target standard) | Pure logic: date/blackout helpers (`lib/dates.ts`, `lib/blackout.ts`), capacity rules (`lib/appointments.ts`), validators, transforms |
-| Integration | Vitest + React Testing Library + user-event + MSW (target standard) | Client Components, Route Handlers (`app/api/*`), Server Components; most tests live here |
-| E2E | Playwright (configured in `playwright.config.ts`) | Critical booking, capacity, waiting-list, content, and admin journeys |
+| Unit | Vitest (`vitest.config.ts`) | Pure logic: date/blackout helpers (`lib/dates.ts`, `lib/blackout.ts`), Booking Properties & webhook helpers (`lib/booking-properties.ts`, `lib/shopify-webhook.ts`), capacity rules (`lib/appointments.ts`), validators, transforms |
+| Integration | Vitest + React Testing Library + user-event + MSW | Client Components, Route Handlers (`app/api/*`), Server Components; most tests live here |
+| E2E | Playwright (`playwright.config.ts`) | Critical booking, capacity, waiting-list, content, and admin journeys |
 
-Place unit and integration tests in `__tests__/` beside their source (`<module-name>.test.ts` / `.test.tsx`), Vitest setup in `tests/setup/vitest-setup.ts`, and Playwright E2E specs in `tests/` (moving toward `tests/e2e/` as Vitest is bootstrapped). Use the module, function, or component name in `describe`, and `"should <expected behavior> when <condition>"` in `it`.
+Place unit and integration tests in `__tests__/` beside their source (`<module-name>.test.ts` / `.test.tsx`), Vitest setup in `tests/setup/vitest-setup.ts`, and Playwright E2E specs in `tests/*.spec.ts` (excluded by `vitest.config.ts`). Use the module, function, or component name in `describe`, and `"should <expected behavior> when <condition>"` in `it`.
 
 Query in order: `getByRole`/`getByLabelText`, `getByPlaceholderText`, `getByText`, and `getByTestId` only as a last resort. Mock at the network boundary with MSW rather than mocking child components (`vi.mock("./Child")`). Use `render()` (never shallow rendering) and explicit behavioral assertions rather than snapshots or internal state checks. Target behavioral confidence anchored to `features/`, not a 100% coverage number.
 
@@ -133,10 +133,11 @@ Run and verify zero failures:
 npx tsc --noEmit      # TypeScript strict check
 npm run lint          # ESLint: 0 errors
 npm run build         # prisma generate && next build
-npm test              # Vitest once bootstrapped (currently Playwright; run npm run test:e2e once separated)
+npm test              # Vitest unit & integration suite (also enforced by .github/workflows/ci.yml)
+npm run test:e2e      # Playwright E2E against a local dev server (for user-visible changes)
 ```
 
-When Playwright is separated to `npm run test:e2e`, run both `npm test` (Vitest) and `npm run test:e2e` (Playwright against a local dev server) for user-visible changes.
+When modifying the Checkout Webhook (`app/api/checkout/hook`) or Booking Properties (`lib/booking-properties.ts`), also run `npm run verify:shopify-hook` against a local server (zero-write probes by default; `--write-test` is restricted to `localhost` + a distinct `TEST_DATABASE_URL` per `docs/adr/0001-checkout-webhook-verification-and-partial-failure.md`).
 
 ## Rule 8 — Server-Side Fetching & Rendering Discipline
 
