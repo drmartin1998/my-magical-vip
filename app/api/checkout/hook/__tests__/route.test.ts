@@ -194,8 +194,8 @@ describe("POST /api/checkout/hook", () => {
     expect(blackoutCreateMock).not.toHaveBeenCalled();
   });
 
-  it("should return 400 and write no database records when required Booking Properties are missing", async () => {
-    const res = await POST(
+  it("should return 400 and write no database records when required Booking Properties are missing or malformed", async () => {
+    const missingPropsRes = await POST(
       buildSignedRequest(
         JSON.stringify({
           id: 100,
@@ -203,13 +203,32 @@ describe("POST /api/checkout/hook", () => {
         })
       )
     );
+    expect(missingPropsRes.status).toBe(400);
 
-    expect(res.status).toBe(400);
+    const nullEntryRes = await POST(
+      buildSignedRequest(
+        JSON.stringify({
+          id: 100,
+          line_items: [{ properties: [null] }],
+        })
+      )
+    );
+    expect(nullEntryRes.status).toBe(400);
+
+    const badDateRes = await POST(
+      buildSignedRequest(
+        makeOrderPayload({
+          bookingDates: "not-a-date,magic-kingdom",
+        })
+      )
+    );
+    expect(badDateRes.status).toBe(400);
+
     expect(appointmentCreateMock).not.toHaveBeenCalled();
     expect(blackoutCreateMock).not.toHaveBeenCalled();
   });
 
-  it("should create one Appointment per booked day without emitting HMAC digests or raw payloads in routine logs", async () => {
+  it("should create one Appointment per booked day without emitting HMAC digests or raw payloads when webhook is valid", async () => {
     const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
     const rawBody = makeOrderPayload({
       id: 777001,

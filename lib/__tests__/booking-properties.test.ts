@@ -7,7 +7,7 @@ import {
 } from "@/lib/booking-properties";
 
 describe("booking-properties", () => {
-  it("should round-trip single-day and multi-day Booking Properties from checkout attributes to webhook properties", () => {
+  it("should round-trip single-day and multi-day Booking Properties when converting checkout attributes to webhook properties", () => {
     const attributes = buildBookingCartAttributes({
       bookings: [
         { date: "2026-05-10", parks: ["magic-kingdom", "epcot"] },
@@ -93,7 +93,7 @@ describe("booking-properties", () => {
     ).toBeNull();
   });
 
-  it("should format and parse entries with no parks gracefully", () => {
+  it("should format and parse entries cleanly when a booked day has no parks", () => {
     const formatted = formatBookingDates([{ date: "2026-07-04", parks: [] }]);
     expect(formatted).toBe("2026-07-04,");
     expect(parseBookingDates(formatted)).toEqual([
@@ -101,9 +101,19 @@ describe("booking-properties", () => {
     ]);
   });
 
-  it("should return an empty list when raw bookingDates contains an entry with an empty date", () => {
+  it("should return an empty list when raw bookingDates contains an empty or invalid date", () => {
     expect(parseBookingDates("")).toEqual([]);
     expect(parseBookingDates(",magic-kingdom")).toEqual([]);
     expect(parseBookingDates("2026-07-04,epcot|,magic-kingdom")).toEqual([]);
+    expect(parseBookingDates("not-a-date,epcot")).toEqual([]);
+    expect(parseBookingDates("2026-02-30,epcot")).toEqual([]);
+  });
+
+  it("should return null without throwing when properties array contains null or non-object entries", () => {
+    const malformed = [null, "bad"] as unknown as Parameters<
+      typeof extractBookingProperties
+    >[0];
+    expect(() => extractBookingProperties(malformed)).not.toThrow();
+    expect(extractBookingProperties(malformed)).toBeNull();
   });
 });

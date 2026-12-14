@@ -67,8 +67,30 @@ export function buildBookingCartAttributes(input: {
 }
 
 /**
+ * Validates strict YYYY-MM-DD calendar date strings (e.g., rejects "not-a-date"
+ * and impossible dates like "2026-02-30").
+ */
+function isValidIsoDate(value: string): boolean {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) {
+    return false;
+  }
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const parsed = new Date(Date.UTC(year, month - 1, day));
+
+  return (
+    parsed.getUTCFullYear() === year &&
+    parsed.getUTCMonth() === month - 1 &&
+    parsed.getUTCDate() === day
+  );
+}
+
+/**
  * Parses a `bookingDates` wire string back into per-day entries.
- * Returns an empty array if the string is blank or any entry lacks a date.
+ * Returns an empty array if the string is blank or any entry lacks a valid date.
  */
 export function parseBookingDates(
   rawBookingDates: string
@@ -84,7 +106,7 @@ export function parseBookingDates(
     const [rawDate, ...rawParks] = segment.split(",");
     const date = rawDate?.trim() ?? "";
 
-    if (!date) {
+    if (!date || !isValidIsoDate(date)) {
       return [];
     }
 
@@ -111,14 +133,25 @@ export function extractBookingProperties(
     return null;
   }
 
-  const bookingDatesProperty = properties.find(
-    (item) => item.name === BOOKING_PROPERTY_NAMES.BOOKING_DATES
+  const isNamedProperty = (
+    item: unknown,
+    name: string
+  ): item is ShopifyLineItemProperty =>
+    Boolean(
+      item &&
+        typeof item === "object" &&
+        "name" in item &&
+        (item as { name?: unknown }).name === name
+    );
+
+  const bookingDatesProperty = properties.find((item) =>
+    isNamedProperty(item, BOOKING_PROPERTY_NAMES.BOOKING_DATES)
   );
-  const lineItemProperty = properties.find(
-    (item) => item.name === BOOKING_PROPERTY_NAMES.LINE_ITEM_ID
+  const lineItemProperty = properties.find((item) =>
+    isNamedProperty(item, BOOKING_PROPERTY_NAMES.LINE_ITEM_ID)
   );
-  const productTypeProperty = properties.find(
-    (item) => item.name === BOOKING_PROPERTY_NAMES.PRODUCT_TYPE
+  const productTypeProperty = properties.find((item) =>
+    isNamedProperty(item, BOOKING_PROPERTY_NAMES.PRODUCT_TYPE)
   );
 
   if (!bookingDatesProperty || !lineItemProperty) {

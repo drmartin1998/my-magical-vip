@@ -9,7 +9,7 @@ import {
 import { verifyShopifyWebhookSignature } from "@/lib/shopify-webhook";
 
 describe("verify-shopify-hook safety guards", () => {
-  it("should accept only localhost and loopback URLs", () => {
+  it("should accept only localhost and loopback origins when checking target URLs", () => {
     expect(isLocalhostUrl("http://localhost:3000")).toBe(true);
     expect(isLocalhostUrl("http://127.0.0.1:3100")).toBe(true);
     expect(isLocalhostUrl("http://[::1]:3000")).toBe(true);
@@ -140,8 +140,10 @@ describe("runZeroWriteProbes", () => {
       true
     );
   });
+});
 
-  it("should sign payloads matching server HMAC verification", () => {
+describe("signPayload", () => {
+  it("should produce a valid HMAC signature when verified with the same secret", () => {
     const body = JSON.stringify({ id: 123 });
     const sig = signPayload(body, "my-secret");
     expect(verifyShopifyWebhookSignature(body, sig, "my-secret")).toBe(true);
@@ -169,7 +171,7 @@ describe("runWriteTest", () => {
     expect(createDbClient).not.toHaveBeenCalled();
   });
 
-  it("should send signed synthetic requests, verify Appointment and Blackout Date rows, and clean up synthetic rows in finally", async () => {
+  it("should send signed synthetic requests, verify rows, and clean up synthetic rows in finally when guards pass", async () => {
     const queries: Array<{ text: string; values?: unknown[] }> = [];
     const endMock = vi.fn().mockResolvedValue(undefined);
     const connectMock = vi.fn().mockResolvedValue(undefined);

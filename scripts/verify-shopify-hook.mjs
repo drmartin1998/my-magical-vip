@@ -11,7 +11,8 @@
  * Opt-in --write-test mode runs a full Appointment + Blackout Date round-trip on
  * sentinel date 1970-01-01 and deletes synthetic rows in `finally`. It REFUSES to
  * run unless targeting localhost AND TEST_DATABASE_URL is distinct from every
- * primary database environment variable.
+ * primary database environment variable. Note: start the target local server
+ * against the same TEST_DATABASE_URL so HTTP writes land in the isolated test DB.
  *
  * Usage:
  *   SHOPIFY_HOOK_HMAC=... npm run verify:shopify-hook -- --url http://localhost:3000
@@ -357,15 +358,17 @@ async function main() {
     process.stdout.write(
       `Usage: node scripts/verify-shopify-hook.mjs [--url <base-url>] [--write-test]\n\n` +
         `Runs zero-write signed probes against POST /api/checkout/hook by default.\n` +
-        `Pass --write-test with a localhost URL and distinct TEST_DATABASE_URL for full write+cleanup verification.\n`
+        `Pass --write-test with a localhost URL (started against the same isolated test DB)\n` +
+        `and a distinct TEST_DATABASE_URL for full write+cleanup verification.\n`
     );
     return;
   }
 
-  if (!process.env.SHOPIFY_HOOK_HMAC) {
-    const dotenv = await import("dotenv");
-    dotenv.config({ path: ".env.local", override: false, quiet: true });
-  }
+  // Always load .env.local (without overriding explicit shell vars) so primary DB
+  // variables from .env.local are visible to validateWriteTestGuards even when
+  // SHOPIFY_HOOK_HMAC is supplied directly in the shell environment.
+  const dotenv = await import("dotenv");
+  dotenv.config({ path: ".env.local", override: false, quiet: true });
 
   const secret = process.env.SHOPIFY_HOOK_HMAC;
   if (!secret) {
@@ -373,6 +376,17 @@ async function main() {
       "verify-shopify-hook: SHOPIFY_HOOK_HMAC environment variable must be set.\n"
     );
     process.exit(1);
+  }
+
+  if (writeTest) {
+    const preflightGuard = validateWriteTestGuards({
+      baseUrl,
+      env: process.env,
+    });
+    if (!preflightGuard.ok) {
+      process.stderr.write(`  [FAIL] ${preflightGuard.reason}\n`);
+      process.exit(1);
+    }
   }
 
   process.stdout.write(
