@@ -17,6 +17,19 @@ interface PaginatedData {
   totalPages: number;
 }
 
+function SortIcon({
+  field,
+  sortField,
+  sortDirection,
+}: {
+  field: string;
+  sortField: 'date' | 'id';
+  sortDirection: 'asc' | 'desc';
+}) {
+  if (sortField !== field) return <span className="text-gray-400">⇅</span>;
+  return sortDirection === 'asc' ? <span>↑</span> : <span>↓</span>;
+}
+
 export default function AdminBlackoutDatesPage() {
   const [data, setData] = useState<PaginatedData>({
     blackoutDates: [],
@@ -45,39 +58,47 @@ export default function AdminBlackoutDatesPage() {
   // Pagination state
   const [currentPage, setCurrentPage] = useState(1);
   const [pageSize, setPageSize] = useState(25);
+  const [refreshTick, setRefreshTick] = useState(0);
 
   const refreshData = () => {
     setLoading(true);
-    
+    setRefreshTick((tick) => tick + 1);
+  };
+
+  // Fetch blackout dates when filters, sort, or pagination changes
+  useEffect(() => {
+    let cancelled = false;
     const params = new URLSearchParams({
       page: currentPage.toString(),
       pageSize: pageSize.toString(),
       sortField,
       sortDirection,
     });
-    
+
     if (dateFromFilter) params.append('dateFrom', dateFromFilter);
     if (dateToFilter) params.append('dateTo', dateToFilter);
     if (yearFilter) params.append('year', yearFilter);
     if (monthFilter) params.append('month', monthFilter);
-    
+
     fetch(`/api/blackout-dates?${params}`)
       .then((res) => res.json())
       .then((result) => {
-        setData(result);
-        setLoading(false);
+        if (!cancelled) {
+          setData(result);
+          setLoading(false);
+        }
       })
       .catch((err) => {
-        console.error('Error fetching blackout dates:', err);
-        setLoading(false);
+        if (!cancelled) {
+          console.error('Error fetching blackout dates:', err);
+          setLoading(false);
+        }
       });
-  };
 
-  // Fetch blackout dates when filters, sort, or pagination changes
-  useEffect(() => {
-    refreshData();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentPage, pageSize, dateFromFilter, dateToFilter, yearFilter, monthFilter, sortField, sortDirection]);
+    return () => {
+      cancelled = true;
+    };
+  }, [currentPage, pageSize, dateFromFilter, dateToFilter, yearFilter, monthFilter, sortField, sortDirection, refreshTick]);
 
   const handleSort = (field: 'date' | 'id') => {
     if (sortField === field) {
@@ -158,11 +179,6 @@ export default function AdminBlackoutDatesPage() {
     } finally {
       setDeleting(null);
     }
-  };
-
-  const SortIcon = ({ field }: { field: string }) => {
-    if (sortField !== field) return <span className="text-gray-400">⇅</span>;
-    return sortDirection === 'asc' ? <span>↑</span> : <span>↓</span>;
   };
 
   const currentYear = new Date().getFullYear();
@@ -380,13 +396,13 @@ export default function AdminBlackoutDatesPage() {
                   onClick={() => handleSort('id')}
                   className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 >
-                  ID <SortIcon field="id" />
+                  ID <SortIcon field="id" sortField={sortField} sortDirection={sortDirection} />
                 </th>
                 <th 
                   onClick={() => handleSort('date')}
                   className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                 >
-                  Date <SortIcon field="date" />
+                  Date <SortIcon field="date" sortField={sortField} sortDirection={sortDirection} />
                 </th>
                 <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Actions

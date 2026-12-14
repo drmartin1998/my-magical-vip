@@ -171,7 +171,7 @@ export type BlackoutdateGroupByOutputType = {
   _max: BlackoutdateMaxAggregateOutputType | null
 }
 
-type GetBlackoutdateGroupByPayload<T extends BlackoutdateGroupByArgs> = Prisma.PrismaPromise<
+export type GetBlackoutdateGroupByPayload<T extends BlackoutdateGroupByArgs> = Prisma.PrismaPromise<
   Array<
     Prisma.PickEnumerable<BlackoutdateGroupByOutputType, T['by']> &
       {
@@ -911,6 +911,11 @@ export type BlackoutdateFindManyArgs<ExtArgs extends runtime.Types.Extensions.In
    * Skip the first `n` Blackoutdates.
    */
   skip?: number
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+   * 
+   * Filter by unique combinations of Blackoutdates.
+   */
   distinct?: Prisma.BlackoutdateScalarFieldEnum | Prisma.BlackoutdateScalarFieldEnum[]
 }
 

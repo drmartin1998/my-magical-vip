@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useEffect, useState, type ReactNode } from "react";
+import { Suspense, useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import Image from "next/image";
@@ -20,38 +20,32 @@ const DISNEY_PARKS: { [key: string]: string } = {
   "animal-kingdom": "Animal Kingdom",
 };
 
+const emptySubscribe = () => () => {};
+
 function BookingConfirmationContent(): ReactNode {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const [selectedDates, setSelectedDates] = useState<Date[]>([]);
-  const [dayParks, setDayParks] = useState<DayParks>({});
-  const [packageId, setPackageId] = useState<string>("");
-  const [productType, setProductType] = useState<string>("");
   const [agreedToTerms, setAgreedToTerms] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const isHydrated = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
-  useEffect(() => {
+  const parsedBooking = useMemo(() => {
     const datesParam = searchParams.get("dates");
     const parksParam = searchParams.get("parks");
     const pkgId = searchParams.get("packageId");
     const prodType = searchParams.get("productType");
 
     if (!datesParam || !parksParam || !pkgId) {
-      router.push("/");
-      return;
+      return null;
     }
-
-    setPackageId(pkgId);
-    setProductType(prodType || "");
 
     try {
       const dates = JSON.parse(decodeURIComponent(datesParam)) as string[];
       const parks = JSON.parse(decodeURIComponent(parksParam)) as DayParks;
-      
+
       // Parse dates as local dates to avoid timezone issues
       const parsedDates = dates.map((d) => {
         let year: number, month: number, day: number;
-        
+
         // Handle both "YYYY-MM-DD" and ISO date string formats
         if (d.includes("T")) {
           // ISO format: "2026-01-23T06:00:00.000Z"
@@ -64,24 +58,40 @@ function BookingConfirmationContent(): ReactNode {
           [year, month, day] = d.split("-").map(Number);
           month = month - 1; // Convert to 0-indexed
         }
-        
+
         const date = new Date(year, month, day);
-        
+
         // Validate the date
         if (isNaN(date.getTime())) {
           throw new Error(`Invalid date: ${d}`);
         }
-        
+
         return date;
       });
-      setSelectedDates(parsedDates);
-      setDayParks(parks);
-      setIsLoading(false);
+
+      return {
+        selectedDates: parsedDates,
+        dayParks: parks,
+        packageId: pkgId,
+        productType: prodType || "",
+      };
     } catch (error) {
       console.error("Error parsing data:", error);
+      return null;
+    }
+  }, [searchParams]);
+
+  useEffect(() => {
+    if (!parsedBooking) {
       router.push("/");
     }
-  }, [searchParams, router]);
+  }, [parsedBooking, router]);
+
+  const selectedDates = parsedBooking?.selectedDates ?? [];
+  const dayParks = parsedBooking?.dayParks ?? {};
+  const packageId = parsedBooking?.packageId ?? "";
+  const productType = parsedBooking?.productType ?? "";
+  const isLoading = !isHydrated || !parsedBooking;
 
   const handleConfirm = async (): Promise<void> => {
     if (!agreedToTerms) {

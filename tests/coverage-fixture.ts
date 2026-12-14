@@ -4,7 +4,7 @@ import { CoverageReport } from 'monocart-coverage-reports';
 import { coverageEnabled, coverageReportOptions } from './coverage-options';
 
 const test = base.extend({
-  page: async ({ page, browserName }, use) => {
+  page: async ({ page, browserName }, provide) => {
     const shouldCollectCoverage = coverageEnabled && browserName === 'chromium';
 
     if (shouldCollectCoverage) {
@@ -14,7 +14,7 @@ const test = base.extend({
       ]);
     }
 
-    await use(page);
+    await provide(page);
 
     if (!shouldCollectCoverage || page.isClosed()) {
       return;
