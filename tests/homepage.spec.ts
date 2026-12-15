@@ -42,4 +42,47 @@ test.describe('Homepage', () => {
     await expect(page.getByText('Available Packages')).toBeVisible();
     await expect(page.getByText('What Our Customers Say')).toBeVisible();
   });
+
+  test('should display the seven service steps in numbered order with solid non-gradient badges and cards when visiting the homepage', async ({ page }) => {
+    const stepsSection = page.locator('section', {
+      has: page.getByRole('heading', { name: '7 Steps to a Magical Day' }),
+    });
+    await expect(stepsSection).toBeVisible();
+
+    const stepItems = stepsSection.getByRole('list').getByRole('listitem');
+    await expect(stepItems).toHaveCount(7);
+
+    const expectedTitles = [
+      'Book online and select the day',
+      'Select attractions and experiences',
+      'Customized plan created',
+      'Secure Lightning Lanes',
+      'Follow the plan',
+      'In-app support available',
+      'Enjoy your day',
+    ];
+
+    for (let i = 0; i < expectedTitles.length; i += 1) {
+      const card = stepItems.nth(i);
+      const badge = card.locator('> div').first();
+
+      await expect(badge).toHaveText(String(i + 1));
+      await expect(card.getByRole('heading', { level: 3, name: expectedTitles[i] })).toBeVisible();
+      await expect(card.locator('p')).toBeVisible();
+
+      const cardStyle = await card.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { bgImage: s.backgroundImage, bgColor: s.backgroundColor };
+      });
+      const badgeStyle = await badge.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { bgImage: s.backgroundImage, bgColor: s.backgroundColor };
+      });
+
+      expect(cardStyle.bgImage).toBe('none');
+      expect(cardStyle.bgColor).not.toBe('rgba(0, 0, 0, 0)');
+      expect(badgeStyle.bgImage).toBe('none');
+      expect(badgeStyle.bgColor).not.toBe('rgba(0, 0, 0, 0)');
+    }
+  });
 });

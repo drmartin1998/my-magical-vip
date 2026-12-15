@@ -21,6 +21,11 @@ Feature: Homepage introduces the My Magical VIP service
     Then the visitor should see customer testimonials
     And the visitor should see a seven-step explanation of how a magical day works with the service
 
+  Scenario: The seven service steps use clean solid styling without gradients
+    Then the seven service steps should appear in numbered order from 1 through 7 with titles and descriptions
+    And each step number badge should use a solid brand color fill without a background gradient
+    And each step card should use a flat solid background surface without a background gradient
+
   Scenario: The homepage footer provides essential navigation and disclosures
     Then the visitor should be able to navigate to the main site pages from the footer
     And the visitor should be able to open the legal pages from the footer
