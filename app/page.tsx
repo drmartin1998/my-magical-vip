@@ -261,10 +261,16 @@ function HomePageClient({ packages }: { packages: PackageOption[] }) {
             of our experienced guides.
           </p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <ol role="list" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map((step) => (
-              <div key={step.number} className="bg-gradient-to-br from-blue-50 to-emerald-50 p-6 rounded-lg shadow-md border-l-4 border-emerald-500">
-                <div className="bg-gradient-to-r from-blue-500 to-emerald-500 text-white rounded-full w-12 h-12 flex items-center justify-center font-bold text-lg mb-4">
+              <li
+                key={step.number}
+                className="bg-slate-50 border border-slate-200 border-l-4 border-l-emerald-600 p-6 rounded-lg shadow-sm"
+              >
+                <div
+                  aria-hidden="true"
+                  className="bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-semibold text-base tabular-nums mb-4"
+                >
                   {step.number}
                 </div>
                 <h3 className="font-bold text-blue-900 mb-2">
@@ -273,9 +279,9 @@ function HomePageClient({ packages }: { packages: PackageOption[] }) {
                 <p className="text-gray-700 text-sm">
                   {step.description}
                 </p>
-              </div>
+              </li>
             ))}
-          </div>
+          </ol>
         </div>
       </section>
 
