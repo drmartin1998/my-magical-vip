@@ -269,7 +269,7 @@ function HomePageClient({ packages }: { packages: PackageOption[] }) {
               >
                 <div
                   aria-hidden="true"
-                  className="bg-blue-900 text-white rounded-full w-10 h-10 flex items-center justify-center font-semibold text-base tabular-nums mb-4"
+                  className="bg-emerald-600 text-white rounded-full w-10 h-10 flex items-center justify-center font-semibold text-base tabular-nums mb-4"
                 >
                   {step.number}
                 </div>
